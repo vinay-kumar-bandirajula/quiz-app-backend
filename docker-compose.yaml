@@ -1,0 +1,44 @@
+version: "3.3"
+services:
+  rt-quiz:
+    build:  ./
+    image: rt-quiz:rtquiz
+    container_name: rt-quiz
+    restart: always
+    expose:
+      - 8000
+    ports:
+      - 8001:8000
+    environment:
+      # - DATABASE_URL=mongodb://localhost:27017/rtquizdev?authSource=admin
+      - DATABASE_URL=mongodb://mongo-db:27017/rtquizdev?authSource=admin
+      - MONGO_INITDB_DATABASE=rtquizdev
+      - ACCESS_TOKEN_EXPIRES_IN=15
+      - REFRESH_TOKEN_EXPIRES_IN=60
+      - JWT_ALGORITHM=RS256
+      - SECRET_KEY=123456
+      - ALGORITHM=HS256
+      - CLIENT_ORIGIN=http://localhost:3000
+    volumes:
+      - ./:/app
+    networks:
+      - rt-quiz-dev
+  mongo-db:
+    container_name: mongodb
+    image: mongo
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongodb
+      - MONGO_INITDB_ROOT_PASSWORD=password
+      - MONGO_DB=rtquizdev
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - rt-quiz-dev
+volumes:
+  mongodb_data:
+networks:
+  rt-quiz-dev:
+    external: true

@@ -1,0 +1,8 @@
+fastapi==0.101.1
+uvicorn==0.20.0
+pymongo==4.4.1
+passlib[bcrypt]
+fastapi-jwt-auth[asymmetric]
+pydantic[dotenv]
+pytz
+pydantic_settings
